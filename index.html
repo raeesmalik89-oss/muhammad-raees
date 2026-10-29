@@ -127,6 +127,19 @@ nav.scrolled { box-shadow: 0 4px 32px rgba(0,0,0,0.3); }
   transition: background 0.2s, transform 0.2s;
 }
 .nav-cta:hover { background: #2563EB; transform: translateY(-1px); }
+.nav-toggle {
+  display: none; width: 42px; height: 42px; border-radius: 9px;
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+  cursor: pointer; padding: 11px 10px; flex-direction: column; gap: 4px; justify-content: center;
+}
+.nav-toggle-bar { display: block; height: 2px; width: 100%; background: #fff; border-radius: 2px; transition: transform .2s, opacity .2s; }
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(2) { opacity: 0; }
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
 
 /* ── HERO ── */
 .hero {
@@ -365,6 +378,18 @@ section { padding: 96px 60px; }
   background: #EFF6FF; color: #2563EB; border: 1px solid #BFDBFE;
   padding: 4px 10px; border-radius: 5px; font-size: 11px; font-weight: 600;
 }
+.proj-link {
+  display: inline-flex; align-items: center; gap: 5px; margin-top: 12px;
+  color: var(--blue); font-size: 12px; font-weight: 700; text-decoration: none;
+  transition: gap 0.2s;
+}
+.proj-link:hover { gap: 9px; text-decoration: underline; }
+.proj-metric { color: var(--green); font-weight: 600; }
+.proj-live {
+  display: inline-block; margin-left: 8px; vertical-align: middle;
+  background: var(--green); color: #052e22; font-size: 10px; font-weight: 800;
+  letter-spacing: 0.04em; text-transform: uppercase; padding: 2px 8px; border-radius: 100px;
+}
 
 /* ── STRATEGY ── */
 .strat-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
@@ -527,7 +552,18 @@ footer {
 }
 @media(max-width:768px) {
   nav { padding: 0 20px; }
-  .nav-links { display: none; }
+  .nav-toggle { display: flex; }
+  .nav-cta { display: none; }
+  .nav-links {
+    position: fixed; top: 68px; left: 0; right: 0; display: none;
+    flex-direction: column; gap: 0;
+    background: rgba(15,23,42,0.98); backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    padding: 6px 20px 16px;
+  }
+  .nav-links.open { display: flex; }
+  .nav-links a { padding: 14px 2px; font-size: 15px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .nav-links a::after { display: none; }
   section { padding: 60px 20px; }
   .hero-inner { padding: 0 20px; }
   .expertise-grid, .contact-layout { grid-template-columns: 1fr; }
@@ -546,7 +582,7 @@ footer {
 <!-- NAV -->
 <nav id="mainNav">
   <div class="nav-logo"><div class="nav-logo-dot"></div>Muhammad Raees</div>
-  <ul class="nav-links">
+  <ul class="nav-links" id="navMenu">
     <li><a href="#about">About</a></li>
     <li><a href="#services">Services</a></li>
     <li><a href="#projects">Projects</a></li>
@@ -555,6 +591,9 @@ footer {
     <li><a href="#contact">Contact</a></li>
   </ul>
   <a href="https://linkedin.com/in/muhammad-raees081489" target="_blank" class="nav-cta">Hire Me →</a>
+  <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Open navigation menu">
+    <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
+  </button>
 </nav>
 
 <!-- HERO -->
@@ -596,7 +635,7 @@ footer {
       <div class="profile-stats">
         <div class="pstat"><div class="pstat-num">5+</div><div class="pstat-lbl">Yrs Pharmacy</div></div>
         <div class="pstat"><div class="pstat-num">2+</div><div class="pstat-lbl">Yrs AIOps</div></div>
-        <div class="pstat"><div class="pstat-num">4+</div><div class="pstat-lbl">Projects</div></div>
+        <div class="pstat"><div class="pstat-num">30+</div><div class="pstat-lbl">GitHub Repos</div></div>
         <div class="pstat"><div class="pstat-num">2×1</div><div class="pstat-lbl">Skill Profile</div></div>
       </div>
       <div class="skill-list">
@@ -633,7 +672,7 @@ footer {
 <div class="stats-bar reveal">
   <div class="sbar-item"><div class="sbar-num">5+</div><div class="sbar-lbl">Years in Healthcare</div></div>
   <div class="sbar-item"><div class="sbar-num">2+</div><div class="sbar-lbl">Years in AIOps / DevOps</div></div>
-  <div class="sbar-item"><div class="sbar-num">4+</div><div class="sbar-lbl">Production Projects</div></div>
+  <div class="sbar-item"><div class="sbar-num">30+</div><div class="sbar-lbl">Public GitHub Repos</div></div>
   <div class="sbar-item"><div class="sbar-num">2-in-1</div><div class="sbar-lbl">Pharm-D + AIOps Engineer</div></div>
 </div>
 
@@ -739,43 +778,91 @@ footer {
     <p class="section-desc">Real production implementations across cloud engineering, MLOps, and AIOps observability.</p>
     <div class="projects-grid reveal">
       <div class="proj-card">
-        <div class="proj-year">2024</div>
+        <div class="proj-year">2026</div>
         <div class="proj-info">
-          <h4>MLOps Pipeline – End-to-End Model Deployment</h4>
-          <p>ML classification models deployed as containerized Flask APIs on Kubernetes with Helm. MLflow experiment tracking, automated retraining via GitHub Actions, Terraform-provisioned AWS infrastructure with zero-downtime rolling deployments.</p>
+          <h4>CardioCare-AIOps — Real-Time Cardiac Monitoring</h4>
+          <p>Streams real MIT-BIH ECG beats as live vitals for 9 ICU beds through Apache Kafka, every event AES-256-GCM encrypted. Hybrid XGBoost + Isolation Forest engine with OpenFaaS serverless alerts, Keycloak-JWT / OPA-RBAC security, and full observability. 17 containers on AWS EC2 via Docker Compose. <span class="proj-metric">Reported 97.27% accuracy / AUC-ROC 0.9927 on test beats.</span></p>
+          <a href="https://github.com/raeesmalik89-oss/CardioCare-AIOps" target="_blank" rel="noopener" class="proj-link">View on GitHub ↗</a>
         </div>
         <div class="proj-tags">
-          <span class="ptag">Python</span><span class="ptag">Kubernetes</span><span class="ptag">MLflow</span><span class="ptag">Terraform</span>
+          <span class="ptag">Kafka</span><span class="ptag">XGBoost</span><span class="ptag">OpenFaaS</span><span class="ptag">Keycloak/OPA</span><span class="ptag">Docker</span>
         </div>
       </div>
       <div class="proj-card">
-        <div class="proj-year">2024</div>
+        <div class="proj-year">2026</div>
         <div class="proj-info">
-          <h4>Cloud Infrastructure Automation – AWS &amp; Azure</h4>
-          <p>Multi-tier environments with auto-scaling groups, load balancers, and VPC security groups. Replaced manual deployments with Ansible + Terraform — one-click repeatable provisioning with CloudWatch dashboards and SNS alerts.</p>
+          <h4>AIOpsCare — ICU Sepsis Detection</h4>
+          <p>Event-driven serverless platform scoring sepsis risk in real time. A Random Forest model trained on PhysioNet data drives 11 containerised services — JWT-secured FastAPI gateway, OPA policy access, Prometheus/Grafana dashboards, Jaeger/OpenTelemetry tracing. <span class="proj-metric">Reported 98% accuracy on 18,613 test records.</span></p>
+          <a href="https://github.com/raeesmalik89-oss/AIOpsCare" target="_blank" rel="noopener" class="proj-link">View on GitHub ↗</a>
         </div>
         <div class="proj-tags">
-          <span class="ptag">Terraform</span><span class="ptag">Ansible</span><span class="ptag">AWS</span><span class="ptag">Azure</span>
+          <span class="ptag">OpenFaaS</span><span class="ptag">Kafka</span><span class="ptag">scikit-learn</span><span class="ptag">OPA/Rego</span><span class="ptag">Jaeger</span>
         </div>
       </div>
       <div class="proj-card">
-        <div class="proj-year">2024</div>
+        <div class="proj-year">2026</div>
         <div class="proj-info">
-          <h4>AIOps Monitoring &amp; Alerting Platform</h4>
-          <p>Prometheus + Grafana + ELK observability stack aggregating metrics, logs, and traces across microservices. Automated anomaly-detection scripts in Python to flag performance regressions before SLA breaches.</p>
+          <h4>PharmaSafe-AIOps — Drug-Interaction Checker</h4>
+          <p>Checks prescriptions for dangerous drug combinations in real time via the NIH RxNav API, with prescription events streamed through Kafka and history in PostgreSQL. Role-based dashboards (pharmacist / doctor / nurse) enforced by OPA RBAC, SMS + email alerts, deployed on K3s with GitHub Actions CI.</p>
+          <a href="https://github.com/raeesmalik89-oss/PharmaSafe-AIOps" target="_blank" rel="noopener" class="proj-link">View on GitHub ↗</a>
         </div>
         <div class="proj-tags">
-          <span class="ptag">Prometheus</span><span class="ptag">Grafana</span><span class="ptag">ELK</span><span class="ptag">Python</span>
+          <span class="ptag">FastAPI</span><span class="ptag">Kafka</span><span class="ptag">K3s</span><span class="ptag">OPA/Rego</span><span class="ptag">Twilio</span>
         </div>
       </div>
       <div class="proj-card">
-        <div class="proj-year">2024</div>
+        <div class="proj-year">2025</div>
         <div class="proj-info">
-          <h4>Python Automation Suite – Selenium + Jira Integration</h4>
-          <p>Automated regression test suites with Selenium WebDriver; results reporting integrated directly into Jira via REST API. Reduced manual QA effort by 80% by automating repetitive test workflows.</p>
+          <h4>Enterprise CI/CD Pipeline — GitLab</h4>
+          <p>A 4-stage build → test → security → deploy pipeline with multi-tagged images, Docker Compose integration tests, and Trivy scans gating on HIGH/CRITICAL CVEs. Separate staging and production environments with secret validation, manual approval gates, and a 2-replica production setup.</p>
+          <a href="https://github.com/raeesmalik89-oss/docker-gitlab-cicd-pipeline" target="_blank" rel="noopener" class="proj-link">View on GitHub ↗</a>
         </div>
         <div class="proj-tags">
-          <span class="ptag">Python</span><span class="ptag">Selenium</span><span class="ptag">REST API</span><span class="ptag">Jira</span>
+          <span class="ptag">GitLab CI</span><span class="ptag">Docker</span><span class="ptag">Trivy</span><span class="ptag">Node.js</span><span class="ptag">MongoDB</span>
+        </div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-year">2026</div>
+        <div class="proj-info">
+          <h4>Al-Falah Academy Portal</h4>
+          <p>Full-stack multi-role portal (student / teacher / admin) on Supabase/PostgreSQL with dashboards for attendance, fees, progress and exam report cards. Delivered as an installable, offline-capable PWA and deployed to the edge on Cloudflare Workers via GitHub Actions CI/CD.</p>
+          <a href="https://github.com/raeesmalik89-oss/al-falah-academy" target="_blank" rel="noopener" class="proj-link">View on GitHub ↗</a>
+        </div>
+        <div class="proj-tags">
+          <span class="ptag">Supabase</span><span class="ptag">PostgreSQL</span><span class="ptag">PWA</span><span class="ptag">Cloudflare</span><span class="ptag">GitHub Actions</span>
+        </div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-year">2026</div>
+        <div class="proj-info">
+          <h4>DocBook Islamabad — Doctor Search &amp; Booking<span class="proj-live">Live</span></h4>
+          <p>A serverless site for finding and booking doctors across Islamabad. A scheduled GitHub Actions job re-scrapes doctor data every 6 hours with a Python scraper and republishes the site automatically — no backend server to run or maintain.</p>
+          <a href="https://github.com/raeesmalik89-oss/IslamabadDoctors" target="_blank" rel="noopener" class="proj-link">View on GitHub ↗</a>
+        </div>
+        <div class="proj-tags">
+          <span class="ptag">Python</span><span class="ptag">GitHub Actions</span><span class="ptag">JavaScript</span><span class="ptag">GitHub Pages</span>
+        </div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-year">2026</div>
+        <div class="proj-info">
+          <h4>MLOps Flask API — Model Deployment</h4>
+          <p>End-to-end MLOps delivery: a scikit-learn model served as a Flask REST API. CI (GitHub Actions) trains and tests on every push; CD via Jenkins (on Kubernetes with Helm) builds and pushes the image to Docker Hub and rolls out the deployment, with AWS infrastructure managed by Terraform.</p>
+          <a href="https://github.com/raeesmalik89-oss/MLOPs-flask-api" target="_blank" rel="noopener" class="proj-link">View on GitHub ↗</a>
+        </div>
+        <div class="proj-tags">
+          <span class="ptag">scikit-learn</span><span class="ptag">Flask</span><span class="ptag">Jenkins</span><span class="ptag">Docker</span><span class="ptag">Terraform</span>
+        </div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-year">2026</div>
+        <div class="proj-info">
+          <h4>ProBiz ERP — Full-Stack Business Platform</h4>
+          <p>An ERP for small businesses covering inventory, sales/POS, purchases, accounting, HR &amp; payroll and KPI dashboards, with JWT auth and PDF/Excel reports. One codebase ships as a web app, a Docker Compose stack and an Android app (APK built by GitHub Actions).</p>
+          <a href="https://github.com/raeesmalik89-oss/probiz-erp" target="_blank" rel="noopener" class="proj-link">View on GitHub ↗</a>
+        </div>
+        <div class="proj-tags">
+          <span class="ptag">FastAPI</span><span class="ptag">React</span><span class="ptag">PostgreSQL</span><span class="ptag">Docker</span><span class="ptag">Android</span>
         </div>
       </div>
     </div>
@@ -863,7 +950,7 @@ footer {
 
     </div>
     <div class="blog-cta-row">
-      <a href="https://dev.to" target="_blank" class="btn-outline-blue">View All Articles on Dev.to ↗</a>
+      <a href="https://github.com/raeesmalik89-oss" target="_blank" rel="noopener" class="btn-outline-blue">Explore All Projects on GitHub ↗</a>
     </div>
   </div>
 </section>
@@ -886,13 +973,20 @@ footer {
     <div class="eyebrow">Let's Connect</div>
     <h2 class="section-title">Get In <em>Touch</em></h2>
     <div class="contact-layout reveal">
-      <div class="form-group">
-        <input type="text" placeholder="Your name">
-        <input type="email" placeholder="Your email">
-        <input type="text" placeholder="Company / Organization">
-        <textarea placeholder="Tell me about your project or opportunity..."></textarea>
-        <button class="btn-send">Send Message →</button>
-      </div>
+      <form class="form-group" action="https://formsubmit.co/raees.malik89@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="New message from portfolio">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
+        <label class="sr-only" for="cf-name">Your name</label>
+        <input id="cf-name" type="text" name="name" placeholder="Your name" required>
+        <label class="sr-only" for="cf-email">Your email</label>
+        <input id="cf-email" type="email" name="email" placeholder="Your email" required>
+        <label class="sr-only" for="cf-company">Company / Organization</label>
+        <input id="cf-company" type="text" name="company" placeholder="Company / Organization">
+        <label class="sr-only" for="cf-message">Message</label>
+        <textarea id="cf-message" name="message" placeholder="Tell me about your project or opportunity..." required></textarea>
+        <button class="btn-send" type="submit">Send Message →</button>
+      </form>
       <div class="contact-info">
         <div class="cinfo-item"><div class="cinfo-icon">💼</div><div><h5>LinkedIn</h5><a href="https://linkedin.com/in/muhammad-raees081489" target="_blank">linkedin.com/in/muhammad-raees081489</a></div></div>
         <div class="cinfo-item"><div class="cinfo-icon">📁</div><div><h5>GitHub</h5><a href="https://github.com/raeesmalik89-oss" target="_blank">github.com/raeesmalik89-oss</a></div></div>
@@ -920,6 +1014,24 @@ footer {
 <script>
   const nav = document.getElementById('mainNav');
   window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 20));
+
+  // Mobile navigation toggle
+  const navToggle = document.getElementById('navToggle');
+  const navMenu = document.getElementById('navMenu');
+  if (navToggle && navMenu) {
+    const closeNav = () => {
+      navMenu.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+      navToggle.setAttribute('aria-label', 'Open navigation menu');
+    };
+    navToggle.addEventListener('click', () => {
+      const open = navMenu.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      navToggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+    });
+    navMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeNav));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeNav(); });
+  }
 
   const observer = new IntersectionObserver(entries => {
     entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); observer.unobserve(e.target); } });
