@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CardioCare-AIOps: An Event-Driven, Serverless AIOps Architecture for Real-Time Cardiac Monitoring with Hybrid Anomaly Detection, Fail-Closed Security, and Full-Stack Observability | Muhammad Raees</title>
+<meta name="description" content="Preprint by Muhammad Raees (2026): an event-driven, serverless AIOps architecture for real-time cardiac monitoring. 97.27% accuracy on 21,892 MIT-BIH beats. Open code, CC BY 4.0.">
+<link rel="canonical" href="https://muhammad-raees.netlify.app/papers/cardiocare-aiops.html">
+
+<!-- Google Scholar (Highwire Press) citation tags -->
+<meta name="citation_title" content="CardioCare-AIOps: An Event-Driven, Serverless AIOps Architecture for Real-Time Cardiac Monitoring with Hybrid Anomaly Detection, Fail-Closed Security, and Full-Stack Observability">
+<meta name="citation_author" content="Raees, Muhammad">
+<meta name="citation_author_orcid" content="https://orcid.org/0009-0007-0040-8830">
+<meta name="citation_publication_date" content="2026/12/11">
+<meta name="citation_online_date" content="2026/12/11">
+<meta name="citation_publisher" content="Zenodo">
+<meta name="citation_doi" content="10.5281/zenodo.25089127">
+<meta name="citation_language" content="en">
+<meta name="citation_keywords" content="AIOps; real-time cardiac monitoring; event-driven architecture; anomaly detection; XGBoost; Apache Kafka; observability">
+<meta name="citation_abstract_html_url" content="https://muhammad-raees.netlify.app/papers/cardiocare-aiops.html">
+<meta name="citation_pdf_url" content="https://muhammad-raees.netlify.app/papers/CardioCare-AIOps.pdf">
+
+<!-- Dublin Core -->
+<meta name="DC.title" content="CardioCare-AIOps: An Event-Driven, Serverless AIOps Architecture for Real-Time Cardiac Monitoring with Hybrid Anomaly Detection, Fail-Closed Security, and Full-Stack Observability">
+<meta name="DC.creator" content="Raees, Muhammad">
+<meta name="DC.date" content="2026-12-11">
+<meta name="DC.identifier" content="doi:10.5281/zenodo.25089127">
+<meta name="DC.rights" content="CC BY 4.0">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="CardioCare-AIOps: An Event-Driven, Serverless AIOps Architecture for Real-Time Cardiac Monitoring with Hybrid Anomaly Detection, Fail-Closed Security, and Full-Stack Observability">
+<meta property="og:url" content="https://muhammad-raees.netlify.app/papers/cardiocare-aiops.html">
+<meta property="og:image" content="https://muhammad-raees.netlify.app/og-image.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "name": "CardioCare-AIOps: An Event-Driven, Serverless AIOps Architecture for Real-Time Cardiac Monitoring with Hybrid Anomaly Detection, Fail-Closed Security, and Full-Stack Observability",
+  "author": {"@type": "Person", "name": "Muhammad Raees", "url": "https://muhammad-raees.netlify.app/", "sameAs": ["https://orcid.org/0009-0007-0040-8830", "https://scholar.google.com/citations?user=bKTcKCIAAAAJ"]},
+  "datePublished": "2026-12-11",
+  "publisher": {"@type": "Organization", "name": "Zenodo"},
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "identifier": "https://doi.org/10.5281/zenodo.25089127",
+  "url": "https://muhammad-raees.netlify.app/papers/cardiocare-aiops.html",
+  "encoding": {"@type": "MediaObject", "contentUrl": "https://muhammad-raees.netlify.app/papers/CardioCare-AIOps.pdf", "encodingFormat": "application/pdf"}
+}
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  body { margin:0; font-family:Inter,system-ui,sans-serif; color:#1E293B; background:#F8FAFC; line-height:1.65; }
+  header { background:#0F172A; padding:16px 24px; }
+  header a { color:#fff; text-decoration:none; font-weight:800; }
+  main { max-width:860px; margin:0 auto; padding:40px 24px 60px; }
+  .kind { display:inline-block; font-size:12px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:#3B82F6; margin-bottom:10px; }
+  h1 { font-size:clamp(24px,3.4vw,34px); line-height:1.25; margin:0 0 14px; color:#0F172A; }
+  .meta { color:#475569; margin:0 0 6px; }
+  .note { background:#FEF3C7; border-left:4px solid #D97706; padding:10px 14px; border-radius:6px; font-size:14px; margin:18px 0; }
+  .actions { display:flex; flex-wrap:wrap; gap:10px; margin:22px 0 30px; }
+  .btn { display:inline-block; padding:10px 18px; border-radius:8px; font-weight:600; text-decoration:none; font-size:14px; }
+  .primary { background:#3B82F6; color:#fff; }
+  .ghost { border:1.5px solid #CBD5E1; color:#1E293B; background:#fff; }
+  h2 { font-size:20px; margin:0 0 10px; color:#0F172A; }
+  .abstract { background:#fff; border:1px solid #E2E8F0; border-radius:12px; padding:22px 24px; }
+  .cite { font-family:'JetBrains Mono',ui-monospace,monospace; font-size:13px; background:#fff; border:1px solid #E2E8F0; border-radius:10px; padding:14px 16px; white-space:pre-wrap; word-break:break-word; }
+  footer { text-align:center; color:#64748B; font-size:13px; padding:20px; }
+  footer a { color:#3B82F6; }
+</style>
+</head>
+<body>
+<header><a href="../index.html">← Muhammad Raees</a></header>
+<main>
+  <div class="kind">Preprint · 2026</div>
+  <h1>CardioCare-AIOps: An Event-Driven, Serverless AIOps Architecture for Real-Time Cardiac Monitoring with Hybrid Anomaly Detection, Fail-Closed Security, and Full-Stack Observability</h1>
+  <p class="meta"><strong>Muhammad Raees</strong> · <a href="https://orcid.org/0009-0007-0040-8830" target="_blank" rel="noopener">ORCID 0009-0007-0040-8830</a></p>
+  <p class="meta">Zenodo, 11 December 2026 · DOI: <a href="https://doi.org/10.5281/zenodo.25089127" target="_blank" rel="noopener">10.5281/zenodo.25089127</a> · Licence: CC BY 4.0</p>
+  <div class="note">This is a preprint and has not been peer reviewed.</div>
+  <div class="actions">
+    <a class="btn primary" href="CardioCare-AIOps.pdf">Download PDF (12 pages)</a>
+    <a class="btn ghost" href="https://doi.org/10.5281/zenodo.25089127" target="_blank" rel="noopener">View on Zenodo ↗</a>
+    <a class="btn ghost" href="https://github.com/raeesmalik89-oss/CardioCare-AIOps" target="_blank" rel="noopener">Code on GitHub ↗</a>
+    <a class="btn ghost" href="https://scholar.google.com/citations?user=bKTcKCIAAAAJ" target="_blank" rel="noopener">Google Scholar ↗</a>
+  </div>
+  <section class="abstract">
+    <h2>Abstract</h2>
+    <p>Cardiovascular disease remains the leading cause of death worldwide, and intensive-care monitoring generates continuous high-velocity vital-sign and electrocardiogram (ECG) streams that must be analysed in near-real time. This paper presents CardioCare-AIOps, an event-driven, serverless architecture for real-time cardiac monitoring that integrates machine-learning anomaly detection, clinical safety rules, fail-closed security, and full-stack observability into a single, reproducible deployment. The platform replays real MIT-BIH ECG beats as live vital-sign streams across nine simulated intensive-care-unit (ICU) beds, encrypts every event payload with AES-256-GCM at the producer, and transports events over Apache Kafka to a hybrid detection engine. The engine combines a supervised XGBoost ECG-beat classifier, an unsupervised Isolation Forest over a seven-feature vitals vector, and a deterministic clinical-rules override; critical events invoke a scale-to-zero OpenFaaS serverless alert function. Authentication and authorization are enforced through Keycloak (OIDC/JWT) and Open Policy Agent role-based access control in a fail-closed chain, and the entire stack is instrumented with Prometheus, Grafana, Loki, and Jaeger. On a held-out MIT-BIH test set of 21,892 beats, the XGBoost classifier achieves 97.27% accuracy and a weighted one-vs-rest AUC-ROC of 0.9927, with single-beat CPU inference latency of 1.37 ms at the 99th percentile. An automated OWASP ZAP baseline scan reports zero high-, medium-, or low-risk findings. The system is deployed as seventeen containers on a single cloud instance via Docker Compose with a one-command bootstrap, and all configuration, models, and evaluation evidence are openly released. We present the architecture, the hybrid detection methodology, the security and observability design, and an empirical evaluation, and we discuss the explicit limitations of a single-node prototype as a path toward production-grade clinical decision support.</p>
+  </section>
+  <h2 style="margin-top:30px">Cite this paper</h2>
+  <div class="cite">Raees, M. (2026). CardioCare-AIOps: An Event-Driven, Serverless AIOps Architecture for Real-Time Cardiac Monitoring with Hybrid Anomaly Detection, Fail-Closed Security, and Full-Stack Observability. Zenodo. https://doi.org/10.5281/zenodo.25089127</div>
+</main>
+<footer>© 2026 Muhammad Raees · <a href="../index.html#publication">All publications</a></footer>
+</body>
+</html>
